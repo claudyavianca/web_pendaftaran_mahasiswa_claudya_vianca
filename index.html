@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARTU PENDAFTARAN MAHASISWA BARU</title>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/additional-methods.min.js"></script>
+
+    <link rel="stylesheet" href="scriptcss.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+</head>
+<body>
+
+    <div class="container">
+        <div id="boxForm">
+            <h2>KARTU PENDAFTARAN MAHASISWA BARU</h2>
+            <form id="formMahasiswa" enctype="multipart/form-data" novalidate>
+                
+                <div class="form-group">
+    <label for="nim">NIM (Nomor Induk Mahasiswa)</label>
+   
+    <input type="text" id="nim" name="nim" inputmode="numeric" pattern="[0-8]*" placeholder="Contoh: 22010123" required>
+</div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Contoh: pengguna@gmail.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="nohp">Nomor HP</label>
+                    <input type="text" id="nohp" name="nohp" value="+62" placeholder="Contoh: +62812345678" maxlength="15">
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="jk" value="Laki-laki"> Laki-laki</label>
+                        <label class="radio-label"><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+                    </div>
+                    <div id="error-jk"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="prodi">Program Studi</label>
+                    <select id="prodi" name="prodi">
+                        <option value="">-- Pilih Program Studi --</option>
+                        <option value="Manajemen Informatika">Manajemen Informatika</option>
+                        <option value="Komputer Akuntansi">Komputer Akuntansi</option>
+                        <option value="Teknik Komputer">Teknik Komputer</option>
+                        <option value="Teknik Elektro">Teknik Elektro</option>
+                        <option value="Teknik Mesin">Teknik Mesin</option>
+                        <option value="Teknik Pangan">Teknik Pangan</option>
+                        <option value="Teknik Industri">Teknik Industri</option> 
+                        <option value="Teknik Kimia">Teknik Kimia</option> 
+                        <option value="Teknik Pertambangan">Teknik Pertambangan</option> 
+                        <option value="Teknik Informatika">Teknik Informatika</option>
+                        <option value="System Informasi">System Informasi </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamat">Alamat Lengkap</label>
+                    <textarea id="alamat" name="alamat" rows="3" placeholder="Masukkan alamat minimal 10 karakter"></textarea>
+                </div>
+
+                <div class="form-group upload-section">
+                    <div class="upload-controls">
+                        <label for="foto">Pas Foto (JPG/JPEG/PNG, Maks 2MB)</label>
+                        <input type="file" id="foto" name="foto" accept="image/*">
+                    </div>
+                    <div class="preview-container">
+                        <img id="previewFoto" src="https://via.placeholder.com/105x140?text=3x4+Photo" alt="Preview Foto">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="btnDaftar">Daftar Sekarang</button>
+                    <button type="reset" id="btnReset">Reset Form</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="boxCard" style="display: none;">
+            <h2>KARTU PENDAFTARAN MAHASISWA BARU</h2>
+            <div class="card">
+                <div class="card-left">
+                    <div class="card-photo">
+                        <img id="cardFoto" src="" alt="Foto Mahasiswa">
+                    </div>
+                </div>
+                
+                <div class="card-details">
+                    <div class="card-row">
+                        <div class="card-label">NIM</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resNim"></span></div>
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">Nama Lengkap</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resNama"></span></div>
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">Email</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resEmail"></span></div>
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">Nomor HP</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resNoHp"></span></div>
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">Jenis Kelamin</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resJk"></span></div>
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">Program Studi</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resProdi"></span></div>
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">Alamat</div>
+                        <div class="card-separator">:</div>
+                        <div class="card-value"><span id="resAlamat"></span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-actions">
+    <button type="button" id="btnEdit">Edit Data Kembali</button>
+    <button type="button" id="btnPrint">Download PDF</button> 
+        </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
